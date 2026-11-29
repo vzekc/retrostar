@@ -1,0 +1,26 @@
+#!/bin/bash
+
+set -e
+
+[ "$1" = configure ] || exit 0
+
+systemctl enable retrostar-display.service
+# Started only on a running systemd, not in a chroot or an image being built.
+if [ -d /run/systemd/system ]; then
+    systemctl daemon-reload
+    systemctl restart retrostar-display.service
+fi
+
+# A first installation keeps the screen on, also under Wayland, where
+# retrostar-display-kiosk cannot switch blanking off itself.
+if [ -z "$2" ] && command -v raspi-config >/dev/null; then
+    raspi-config nonint do_blanking 1 || true
+fi
+
+# Before the package, the display was dnlive from its own installer, in
+# /opt/dnlive. Left running, it holds the port and opens a second browser.
+if [ -e /etc/systemd/system/dnlive.service ] || [ -d /opt/dnlive ]; then
+    echo "retrostar-display: dnlive from its own installer is still there;" \
+        "remove it with its install.sh --remove" \
+        "(docs/retrostar-display.md)." >&2
+fi

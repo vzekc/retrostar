@@ -1,7 +1,8 @@
 # Builds the RetroStar packages and publishes them in the apt repository on
 # the gh-pages branch, served by GitHub Pages at https://vzekc.github.io/retrostar/.
 # latd and mopd are built for each Debian release and architecture, the ARM
-# ones under qemu; retrostar-client holds only scripts and is built once.
+# ones under qemu; retrostar-client and retrostar-display hold only scripts
+# and are built once.
 
 name: packages
 
@@ -36,6 +37,9 @@ jobs:
           - package: retrostar-client
             suite: bookworm
             arch: amd64
+          - package: retrostar-display
+            suite: bookworm
+            arch: amd64
     steps:
       - uses: actions/checkout@v4
         with:
@@ -49,8 +53,8 @@ jobs:
         env:
           PLATFORM: ${{ matrix.arch == 'armhf' && 'linux/arm/v7' || format('linux/{0}', matrix.arch) }}
         run: |
-          if [ "${{ matrix.package }}" = retrostar-client ]; then
-              version=$(scripts/package-version retrostar-client)
+          if [ -d packages/${{ matrix.package }}/DEBIAN ]; then
+              version=$(scripts/package-version ${{ matrix.package }})
           else
               version=$(scripts/package-version ${{ matrix.package }} ${{ matrix.suite }})
           fi

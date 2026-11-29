@@ -1,0 +1,12 @@
+Package: retrostar-display
+Version: 1.0
+Section: net
+Priority: optional
+Architecture: all
+Maintainer: Torsten Bülck <github@tutis.de>
+Depends: python3
+Recommends: chromium | chromium-browser, curl
+Description: DECnet live, a traffic display for an exhibition's RetroStar router
+ A full-screen page in the style of an amber VT terminal: the traffic on
+ the LAN and the uplink, frames by protocol, the DECnet nodes heard, the
+ LAT services announced, and nodes and logical links coming and going.

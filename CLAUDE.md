@@ -11,7 +11,7 @@ RetroStar is a network monitoring and terminal access platform for VzEkC e.V. (G
 - **webserver/** - Main Node.js/Koa web application (see `webserver/CLAUDE.md` for detailed architecture)
 - **db/** - PostgreSQL migration scripts managed by `db/migrate.sh`
 - **ca/** - Certificate authority setup for OpenVPN
-- **packages/** - Debian package sources: `retrostar-client` (scripts, assembled with dpkg-deb), `latd` and `mopd`; base versions in `packages/versions`
+- **packages/** - Debian package sources: `retrostar-client` and `retrostar-display` (scripts, assembled with dpkg-deb), `latd` and `mopd`; base versions in `packages/versions`
 - **scripts/** - Package build and apt repository publishing, used by CI
 - **ansible/** - Setup of RetroStar routers: generic roles, `router.yml`, `bring-up` for a new card, and each router's `host_vars` (see `ansible/README.md`)
 - **keys/** - Public half of the apt repository's signing key, and the repository's index page
@@ -42,7 +42,7 @@ db/migrate.sh danger:reset         # Reset database (destructive)
 
 CI (`.github/workflows/`) does both; nothing is deployed by hand.
 
-- **packages.yml** builds `latd` and `mopd` for bookworm and trixie on amd64, arm64 and armhf (ARM under qemu), and `retrostar-client` once, then publishes them into the signed apt repository on the `gh-pages` branch, served at https://vzekc.github.io/retrostar/. A package's version counts the commits that touched `packages/<name>`, so it changes exactly when the package does; a file already in the pool is never replaced. The signing key is the `APT_SIGNING_KEY` secret. The armhf builds are Debian's ARMv7 armhf and do not run on ARMv6 Pis (Pi 1, Zero).
+- **packages.yml** builds `latd` and `mopd` for bookworm and trixie on amd64, arm64 and armhf (ARM under qemu), and `retrostar-client` and `retrostar-display` (`docs/retrostar-display.md`) once, then publishes them into the signed apt repository on the `gh-pages` branch, served at https://vzekc.github.io/retrostar/. A package's version counts the commits that touched `packages/<name>`, so it changes exactly when the package does; a file already in the pool is never replaced. The signing key is the `APT_SIGNING_KEY` secret. The armhf builds are Debian's ARMv7 armhf and do not run on ARMv6 Pis (Pi 1, Zero).
 - On the server the checkout is `/opt/retrostar`, owned by the system user `retrostar` (home `/var/lib/retrostar`, groups `latticed` and `decnet-gateway`). The web server and protomon run as `retrostar` and reach PostgreSQL as the role of the same name; the OpenVPN servers run as root. The unit files in `/etc/systemd/system` are links to `systemd/` in the checkout. Run the scripts in the checkout (`ca/*.sh`) as `retrostar` (`sudo -u retrostar`).
 - **deploy.yml** logs in as `retrostar` and runs `deploy.sh`: fetch main over HTTPS, `npm ci`, migrations, `systemctl daemon-reload`, restart `retrostar-webserver`. The key (`DEPLOY_SSH_KEY`) is restricted to that script in `/var/lib/retrostar/.ssh/authorized_keys`; `/etc/sudoers.d/retrostar` allows `retrostar` those two systemctl commands.
 - The server runs the `lattice` package from https://code.netzhansa.com/hanshuebner/lattice (apt repository `https://code.netzhansa.com/api/packages/hanshuebner/debian stable main`) with `lattice/lattice.yml`: latticed on `br0`, offering LAT alone (`tcpip: false`), with the user socket `/run/latticed/users.sock` for the web terminal. The web server's user is in the group `latticed` to reach it.

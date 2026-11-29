@@ -1,0 +1,13 @@
+# Options of retrostar-display.service; after a change:
+#   sudo systemctl restart retrostar-display
+#   --lan IF          the LAN with the old machines (default eth0)
+#   --wan IF          the uplink (default wlan0)
+#   --capture IF      where frames are read (default: the bridge the LAN
+#                     interface is a port of, br0 on a RetroStar router,
+#                     else the LAN interface)
+#   --nodes FILE      local node names, NAME ADDRESS per line, over the
+#                     server's (default /etc/retrostar-display/nodes)
+#   --names-url URL   the RetroStar server's node list, "" for none
+#   --port N, --bind ADDR   where the page is served (127.0.0.1:8023)
+#   --no-promisc      leave the capture interface out of promiscuous mode
+OPTS="--lan eth0 --wan wlan0"

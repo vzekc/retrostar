@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=DECnet live
+Comment=The retrostar-display page full screen
+Exec=/usr/bin/retrostar-display-kiosk

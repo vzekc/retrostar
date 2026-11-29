@@ -1,0 +1,18 @@
+[Unit]
+Description=DECnet live traffic display (http://127.0.0.1:8023/)
+After=network.target
+
+[Service]
+EnvironmentFile=-/etc/default/retrostar-display
+ExecStart=/usr/bin/python3 /usr/share/retrostar-display/retrostar-display.py $OPTS
+# Its own unprivileged user; reading frames needs only CAP_NET_RAW. The
+# state directory keeps the server's node list for a start without internet.
+DynamicUser=yes
+StateDirectory=retrostar-display
+AmbientCapabilities=CAP_NET_RAW
+CapabilityBoundingSet=CAP_NET_RAW
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
