@@ -66,19 +66,7 @@ retrostar-display-kiosk               # opens the page again
 Esc or Ctrl+W on the page ends the full-screen browser; it comes back only
 after a crash, or at the next login.
 
-## From dnlive before the package
-
-The display was first dnlive, installed with its own `install.sh` into
-`/opt/dnlive`. Left there, it holds the port and opens a second browser, so
-remove it, in its unpacked folder:
-
-```sh
-sudo ./install.sh --remove
-```
-
-Or by hand: `sudo systemctl disable --now dnlive`, then
-`sudo rm -r /etc/systemd/system/dnlive.service /opt/dnlive ~/.config/autostart/dnlive.desktop`.
-Local node names from `/opt/dnlive/nodes` go to `/etc/retrostar-display/nodes`.
+## Sources
 
 The sources are in [`packages/retrostar-display`](../packages/retrostar-display).
 They are free software under the GNU GPL, version 2 or later.
