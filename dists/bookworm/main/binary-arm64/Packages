@@ -46,6 +46,30 @@ Description: LAT (Local Area Transport) server
  This build offers no default login service: a service exists only once
  /etc/latd.conf adds one.
 
+Package: latd
+Architecture: arm64
+Version: 1:1.31-3+deb12
+Priority: optional
+Section: net
+Maintainer: Hans Hübner <hans.huebner@gmail.com>
+Installed-Size: 466
+Depends: libc6 (>= 2.34), libstdc++6 (>= 11)
+Filename: pool/bookworm/latd_1.31-3+deb12_arm64.deb
+Size: 103072
+MD5sum: fd7a9f98482611060db81e6f65be14f5
+SHA1: 36970da158c9b5f216c7c33698f56a052895a474
+SHA256: 17bced1523b1d0a36ba0f411c5d43ef75a8bd992c37e369ee9b87055ad17ed0c
+SHA512: e9bb87772b4d366cc969cf74d3864b561cb9210e727d53744e9f8e1d4f6ee2c44cb2d2febfa473baff996771aade827f8642fb9a90603dfcc9dc5786dafbcc3b
+Homepage: https://github.com/vzekc/retrostar
+Description: LAT (Local Area Transport) server
+ latd offers LAT services to terminal servers such as DEC's DECservers and
+ connects to LAT services elsewhere on the LAN (llogin). latcp configures the
+ running daemon; /etc/latd.conf is run as a shell script of latcp commands
+ when latd starts.
+ .
+ This build offers no default login service: a service exists only once
+ /etc/latd.conf adds one.
+
 Package: mopd
 Architecture: arm64
 Version: 2.5.3-1+deb12
@@ -94,6 +118,30 @@ Description: MOP (Maintenance Operation Protocol) loader and tools
  A file is found by the name the client asks for, or by the client's Ethernet
  address in lowercase hex with .SYS appended: 08002b90649f.SYS.
 
+Package: mopd
+Architecture: arm64
+Version: 2.5.3-3+deb12
+Priority: optional
+Section: net
+Maintainer: Hans Hübner <hans.huebner@gmail.com>
+Installed-Size: 390
+Depends: libc6 (>= 2.34)
+Filename: pool/bookworm/mopd_2.5.3-3+deb12_arm64.deb
+Size: 49824
+MD5sum: 8ef060897696a578dead459524439acf
+SHA1: 013a6b5b39bc372758ca48385bdac09a09f9a676
+SHA256: b054f34131b4de45e4710b7c755f2d605f8bd12b670ea3a7e06e2fe0c773a9cb
+SHA512: 4fb67dfbf0eeb63d78323f0db52b062940b13ad97c8cd1f9b2b3d13b0409e3fd35e7ccc54a1f5a9b85e515f464941b17cb5458d957253d2ac58ffd0265f589b6
+Homepage: https://github.com/dreamlayers/netbsd-mopd
+Description: MOP (Maintenance Operation Protocol) loader and tools
+ mopd answers MOP load requests from DEC machines and terminal servers booting
+ over Ethernet, serving the files in /tftpboot/mop. The tools: mopchk checks a
+ load file, mopcopy converts ELF and a.out files to MOP format, mopprobe and
+ moptrace watch MOP traffic on the LAN.
+ .
+ A file is found by the name the client asks for, or by the client's Ethernet
+ address in lowercase hex with .SYS appended: 08002b90649f.SYS.
+
 Package: retrostar-client
 Architecture: all
 Version: 1.1-1
@@ -123,4 +171,38 @@ SHA1: b12a71857ec1bf5619fa9564b3c101defb982416
 SHA256: 93d6348941d4413b888113f1b24a34b4e1505868edcc9a047411c4933d3d42e2
 SHA512: 270f1351300f5a1d3611d7726875ae26d8a75b9b29807d95a03765e5e0047759e1941d71941fe7ebb00de74b4df16896fa84e467e066125d3c4c5aa5e5f52a39
 Description: This is the client package needed to connect to the RetroStar network
+
+Package: retrostar-client
+Architecture: all
+Version: 1.1-3
+Priority: optional
+Section: net
+Maintainer: Hans Hübner <hans.huebner@gmail.com>
+Depends: openvpn, ebtables, tcpdump, lsof, curl
+Filename: pool/bookworm/retrostar-client_1.1-3_all.deb
+Size: 4624
+MD5sum: 65a6d6d4d9b79562146b489bc6a65649
+SHA1: a696cde6be255acd54f6821408cf7128014287fe
+SHA256: 0a1aac98d4450a80a50c6ccc09b69f0338b7f5c63bfff4b72f575355cde04ab0
+SHA512: 98e35bf179682b90e4f1affa53204810bca265883d833d169bc4a07635f412ea443ae3297ac734f37285cb21ee229e29ae34a5acb8c6eb04c38a82a427f7d081
+Description: This is the client package needed to connect to the RetroStar network
+
+Package: retrostar-display
+Architecture: all
+Version: 1.0-3
+Priority: optional
+Section: net
+Maintainer: Torsten Bülck <github@tutis.de>
+Depends: python3
+Recommends: chromium | chromium-browser, curl
+Filename: pool/bookworm/retrostar-display_1.0-3_all.deb
+Size: 13736
+MD5sum: baab9d90abe2631e421baa65cf7c4bac
+SHA1: 87223d637c828b7316efd978195ae7d7b6a5c134
+SHA256: 6ddec1fec6aebc3d06a520d71f6a99535a45e120a070ff5da4c5aafc668950a6
+SHA512: b352c3931cb025186ef584a3b9ed7a27ced3ebcfef93ae421633124f20a80da44159ecc094c2e3d5002a4b8b67ebfa8d72c4c0d8a42cf1678dea30fc14df0d85
+Description: DECnet live, a traffic display for an exhibition's RetroStar router
+ A full-screen page in the style of an amber VT terminal: the traffic on
+ the LAN and the uplink, frames by protocol, the DECnet nodes heard, the
+ LAT services announced, and nodes and logical links coming and going.
 
