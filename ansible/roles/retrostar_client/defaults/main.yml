@@ -5,4 +5,4 @@ retrostar_config_url: https://retrostar.classic-computing.de/client-config/
 # The member's installation key, from
 # https://retrostar.classic-computing.de/installation, in a file on the
 # control machine.
-retrostar_install_key_file: '~/.config/retrostar/{{ inventory_hostname }}/install-key'
+retrostar_install_key_file: '~/.config/retrostar/{{ inventory_hostname_short }}/install-key'

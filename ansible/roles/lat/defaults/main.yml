@@ -2,8 +2,8 @@
 # RetroStar network behind it reach its services alike.
 lat_interface: br0
 # The router's LAT node name and what it announces itself as.
-lat_node: "{{ inventory_hostname | upper }}"
-lat_identification: "{{ inventory_hostname }}"
+lat_node: "{{ inventory_hostname_short | upper }}"
+lat_identification: "{{ inventory_hostname_short }}"
 # The services the router offers. Each session to one is carried to a telnet
 # host, as lattice's services section has it (lattice.example.yml documents
 # every key): the host hears the terminal configured for the session's node

@@ -10,7 +10,7 @@
 #   bring-up NAME deploy          the playbook
 #
 # NAME is the router's name in the inventory. What it needs and the
-# repository does not hold is in ~/.config/retrostar/NAME:
+# repository does not hold is in ~/.config/retrostar/NAME, without a domain:
 #
 #   authorized_keys   the operator's public keys
 #   wifi              the wifi networks it may join, one "ssid<TAB>password" a line
@@ -32,9 +32,11 @@ set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 NAME=${1:?"usage: $0 NAME [image|card DISK|wait|deploy]"}
 STEP=${2:-all}
+# The router's own name, for an inventory that lists it with its domain.
+ROUTER=${NAME%%.*}
 ROUTERS_DIR=${ROUTERS_DIR:-$HERE}
 ROUTERS_PLAYBOOK=${ROUTERS_PLAYBOOK:-router.yml}
-STAGE=$HOME/.config/retrostar/$NAME
+STAGE=$HOME/.config/retrostar/$ROUTER
 CACHE=$HOME/.cache/retrostar
 
 say() { printf '\n== %s\n' "$*"; }
@@ -78,12 +80,12 @@ address_of() { python3 -c 'import socket,sys; print(socket.gethostbyname(sys.arg
 TARGET=
 find_router() {
     local address
-    address=$(address_of "$NAME.local")
-    [ -n "$address" ] && [ "$(hostname_of "$address")" = "$NAME" ] || return 1
+    address=$(address_of "$ROUTER.local")
+    [ -n "$address" ] && [ "$(hostname_of "$address")" = "$ROUTER" ] || return 1
     TARGET=$address
 }
 need_router() {
-    find_router || die "$NAME.local does not answer; run '$0 $NAME wait' first"
+    find_router || die "$ROUTER.local does not answer; run '$0 $NAME wait' first"
 }
 
 # ── image ────────────────────────────────────────────────────────────────────
@@ -112,7 +114,7 @@ first_boot_files() {
         cat <<EOF
 #cloud-config
 manage_resolv_conf: false
-hostname: $NAME
+hostname: $ROUTER
 manage_etc_hosts: true
 packages:
 - avahi-daemon
@@ -171,7 +173,7 @@ EOF
             printf '        "%s":\n          password: "%s"\n' "$ssid" "$psk"
         done < "$STAGE/wifi"
     } > "$dir/network-config"
-    echo "instance-id: $NAME-$(date +%Y%m%d%H%M%S)" > "$dir/meta-data"
+    echo "instance-id: $ROUTER-$(date +%Y%m%d%H%M%S)" > "$dir/meta-data"
 }
 
 card() {
@@ -210,7 +212,7 @@ card() {
 # ── wait ─────────────────────────────────────────────────────────────────────
 
 wait_for_router() {
-    say "waiting for $NAME to answer at $NAME.local"
+    say "waiting for $NAME to answer at $ROUTER.local"
     while ! find_router; do
         printf '.'
         sleep 10
@@ -219,7 +221,7 @@ wait_for_router() {
     say "$NAME answers at $TARGET"
     # The name now belongs to a new host key.
     local host
-    for host in "$NAME.local" "$TARGET"; do
+    for host in "$ROUTER.local" "$TARGET"; do
         ssh-keygen -R "$host" >/dev/null 2>&1 || true
         ssh-keyscan -H "$host" 2>/dev/null >> "$HOME/.ssh/known_hosts"
     done
