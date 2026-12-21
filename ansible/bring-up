@@ -9,7 +9,7 @@
 #   bring-up NAME wait            until the router answers to its name
 #   bring-up NAME deploy          the playbook
 #
-# NAME is the router's name in inventory/hosts.ini. What it needs and the
+# NAME is the router's name in the inventory. What it needs and the
 # repository does not hold is in ~/.config/retrostar/NAME:
 #
 #   authorized_keys   the operator's public keys
@@ -17,6 +17,10 @@
 #   install-key       the RetroStar installation key
 #   password-hash     the account's password hash, optional; without it the
 #                     account logs in by key only
+#
+# ROUTERS_DIR and ROUTERS_PLAYBOOK name another Ansible repository that has the
+# router in its inventory, and the playbook there; by default they are this
+# directory and router.yml.
 #
 # The router comes up on its wifi alone. Its Ethernet port becomes the
 # RetroStar bridge, and the RetroStar client refuses to install while that
@@ -28,6 +32,8 @@ set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 NAME=${1:?"usage: $0 NAME [image|card DISK|wait|deploy]"}
 STEP=${2:-all}
+ROUTERS_DIR=${ROUTERS_DIR:-$HERE}
+ROUTERS_PLAYBOOK=${ROUTERS_PLAYBOOK:-router.yml}
 STAGE=$HOME/.config/retrostar/$NAME
 CACHE=$HOME/.cache/retrostar
 
@@ -35,14 +41,14 @@ say() { printf '\n== %s\n' "$*"; }
 die() { printf 'bring-up: %s\n' "$*" >&2; exit 1; }
 
 # The router's settings, as the playbook sees them.
-inventory=$(cd "$HERE" && ansible-inventory --host "$NAME" 2>/dev/null) || die "$NAME is not in inventory/hosts.ini"
+inventory=$(cd "$ROUTERS_DIR" && ansible-inventory --host "$NAME" 2>/dev/null) || die "$NAME is not in the inventory of $ROUTERS_DIR"
 setting() { python3 -c 'import json,sys; v=json.load(sys.stdin).get(sys.argv[1], sys.argv[2]); print(" ".join(v) if isinstance(v, list) else v)' "$1" "${2:-}" <<< "$inventory"; }
 USER_NAME=$(setting ansible_user)
 ARCH=$(setting router_image arm64)
 WIFI_BLACKLIST=$(setting usb_wifi_blacklist)
 WIFI_DRIVER=$(setting usb_wifi_driver)
 SHELL_PATH=$(setting router_shell /bin/bash)
-[ -n "$USER_NAME" ] || die "$NAME has no ansible_user in inventory/hosts.ini"
+[ -n "$USER_NAME" ] || die "$NAME has no ansible_user in the inventory"
 
 case $ARCH in
     armhf)
@@ -229,9 +235,9 @@ deploy() {
     need_router
     [ -s "$STAGE/install-key" ] || die "no RetroStar installation key in $STAGE/install-key"
     say "the playbook against $TARGET"
-    cd "$HERE"
+    cd "$ROUTERS_DIR"
     ansible-galaxy role install -r requirements.yml -p galaxy-roles --force
-    ansible-playbook router.yml -l "$NAME" -e "ansible_host=$TARGET"
+    ansible-playbook "$ROUTERS_PLAYBOOK" -l "$NAME" -e "ansible_host=$TARGET"
 }
 
 case $STEP in

@@ -34,14 +34,28 @@
     state: directory
     mode: '0755'
 
+- name: Look for the client's configuration
+  stat:
+    path: /etc/retrostar/openvpn.conf
+  register: retrostar_config
+
 - name: Fetch the client's configuration
-  # It carries the router's certificate and key. Fetched once.
+  # Fetched once; a router that has it needs no installation key.
   get_url:
     url: "{{ retrostar_config_url }}{{ lookup('file', retrostar_install_key_file) | trim }}"
     dest: /etc/retrostar/openvpn.conf
     mode: '0600'
-    force: false
   no_log: true
+  when: not retrostar_config.stat.exists
+
+- name: Keep the client's configuration to root
+  # It carries the router's certificate and key.
+  file:
+    path: /etc/retrostar/openvpn.conf
+    owner: root
+    group: root
+    mode: '0600'
+  when: retrostar_config.stat.exists
 
 - name: Install telnet
   # For reaching machines on the RetroStar network from the router.

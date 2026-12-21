@@ -1,0 +1,17 @@
+# The roles as the collection vzekc.retrostar, for playbooks kept elsewhere
+# (README.md, "From another repository").
+namespace: vzekc
+name: retrostar
+version: 1.0.0
+readme: README.md
+authors:
+  - Hans Hübner <hans.huebner@gmail.com>
+description: Roles for RetroStar routers
+repository: https://github.com/vzekc/retrostar
+build_ignore:
+  - galaxy-roles
+  - inventory
+  - host_vars
+  - group_vars
+  - ansible.cfg
+  - requirements.yml

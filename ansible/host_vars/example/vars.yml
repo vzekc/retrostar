@@ -1,0 +1,22 @@
+# An example router: copy this directory to host_vars/<name> and put <name>
+# into inventory/hosts.ini. Every setting is described in the defaults of the
+# role that reads it (roles/<role>/defaults/main.yml); a router that only
+# bridges its Ethernet port into RetroStar needs none of them.
+
+# arm64 for a Pi 3 or later, armhf for a Pi 2.
+router_image: arm64
+
+# A terminal server on the router's wire that loads its software over MOP,
+# from files/mop next to the playbook, asked for by its Ethernet address:
+#
+# mop_files:
+#   - file: PR0801ENG.SYS
+#     names: [08002b010203.SYS]
+
+# A LAT service, carried to a telnet host:
+#
+# lat_services:
+#   - name: UNIX
+#     description: login on the server in the cellar
+#     telnet: 192.168.1.10:23
+#     speed: 9600
