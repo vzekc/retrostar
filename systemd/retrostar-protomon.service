@@ -5,6 +5,8 @@ Requires=postgresql.service retrostar-bridge.service
 
 [Service]
 User=retrostar
+# tcpdump, which the monitor starts, inherits the right to capture packets.
+AmbientCapabilities=CAP_NET_RAW
 WorkingDirectory=/opt/retrostar/webserver
 ExecStart=/usr/bin/node src/protoMon.js
 Restart=always

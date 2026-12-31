@@ -67,7 +67,7 @@ const handlePacket = async (hosts, mac_address, protocolHex) => {
 }
 
 const protoMon = async () => {
-  // remember: sudo setcap cap_net_raw+eip $(which tcpdump)
+  // tcpdump needs CAP_NET_RAW, which retrostar-protomon.service passes on.
   const tcpdumpProcess = spawn('tcpdump', [
     '-l',
     '-i',
